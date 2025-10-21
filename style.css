@@ -1,0 +1,316 @@
+/* ==============================
+   ANIMACIÓN DE INICIO - CLÍNICA SALVADOR
+   ============================== */
+#intro {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle, #004d26 0%, #001a0d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 10000;
+  animation: fadeOut 2s ease forwards;
+  animation-delay: 3s;
+}
+
+.intro-logo {
+  text-align: center;
+  animation: zoomIn 1.5s ease;
+}
+
+.intro-logo .cross {
+  width: 80px;
+  height: 80px;
+  background: #00ff99;
+  position: relative;
+  margin: 0 auto 1rem;
+  box-shadow: 0 0 25px #fff;
+  animation: pulseGlow 1.5s infinite alternate;
+}
+.cross::before, .cross::after {
+  content: "";
+  position: absolute;
+  background: #00ff99;
+  box-shadow: 0 0 25px white;
+}
+.cross::before {
+  width: 30px; height: 80px;
+  left: 25px; top: 0;
+}
+.cross::after {
+  width: 80px; height: 30px;
+  top: 25px; left: 0;
+}
+
+#intro h1 {
+  color: #00ff8c;
+  font-size: 2.3rem;
+  font-family: "Poppins", sans-serif;
+  text-shadow: 0 0 15px #00ff99, 0 0 30px white;
+  margin-bottom: 0.3rem;
+  letter-spacing: 1px;
+}
+
+#intro p {
+  color: #b8ffdb;
+  font-size: 1.1rem;
+  text-shadow: 0 0 8px #fff;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* ==============================
+   FONDO Y ESTILO GENERAL
+   ============================== */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #e9ffe9;
+  background-color: #021c0f;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(0,255,136,0.1), rgba(0,255,204,0.05));
+  background-size: 50px 50px, 100px 100px, 100% 100%;
+  background-position: 0 0, 25px 25px, 0 0;
+  overflow-x: hidden;
+  animation: moveBg 12s linear infinite;
+}
+
+@keyframes moveBg {
+  from { background-position: 0 0, 25px 25px, 0 0; }
+  to { background-position: 50px 50px, 75px 75px, 0 0; }
+}
+
+/* ==============================
+   HEADER Y TÍTULOS
+   ============================== */
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+  animation: fadeInDown 2s ease;
+}
+
+header h1 {
+  color: #00ff8c;
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px #00ffcc, 0 0 20px white;
+}
+
+header p {
+  color: #bfffe1;
+  font-size: 1.1rem;
+  text-shadow: 0 0 5px #00ff99;
+}
+
+@keyframes fadeInDown {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ==============================
+   FORMULARIO
+   ============================== */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem;
+}
+
+.form-section {
+  background: rgba(0, 40, 20, 0.6);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  animation: fadeInUp 2s ease;
+}
+
+.form-section h2 {
+  color: #00ff99;
+  text-shadow: 0 0 10px #fff;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #ccffe6;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  transition: 0.3s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 10px #00ff99;
+}
+
+/* 🔹 NUEVO: CONTORNO LUMINOSO EN LAS OPCIONES DESPLEGABLES 🔹 */
+option {
+  background: #002a14;
+  color: #ccffe6;
+  padding: 0.6rem;
+  transition: 0.3s;
+}
+
+option:hover, option:focus {
+  color: #ffffff;
+  text-shadow: 0 0 5px #00ffcc, 0 0 10px #ffffff, 0 0 20px #00ffcc;
+  background: rgba(0, 255, 136, 0.2);
+}
+
+/* ==============================
+   BOTONES
+   ============================== */
+.btn {
+  background: linear-gradient(90deg, #00cc66, #00ffcc);
+  border: none;
+  padding: 0.7rem 1.5rem;
+  color: #00331a;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  display: inline-block;
+  text-align: center;
+  box-shadow: 0 0 10px #00ffcc;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #fff;
+}
+
+/* ==============================
+   TABLA
+   ============================== */
+.table-section {
+  margin-top: 2rem;
+  animation: fadeInUp 2s ease;
+}
+
+.table-section h2 {
+  color: #00ff99;
+  text-shadow: 0 0 8px #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(0, 30, 15, 0.6);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 0.8rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+th {
+  background: rgba(0, 255, 136, 0.2);
+  color: #fff;
+  text-shadow: 0 0 5px #00ffcc;
+}
+
+.action-btn {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.edit-btn {
+  background: #00ff99;
+  color: #00331a;
+}
+
+.delete-btn {
+  background: #ff6666;
+  color: white;
+}
+
+.action-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 10px white;
+}
+
+/* ==============================
+   MENSAJES FLOTANTES
+   ============================== */
+#mensaje {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 255, 136, 0.9);
+  color: #001a0d;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  display: none;
+  z-index: 9999;
+  font-weight: bold;
+  box-shadow: 0 0 20px #00ffcc;
+  animation: slideIn 0.5s ease;
+}
+
+#mensaje.error { background: #ff4d4d; color: white; box-shadow: 0 0 15px #fff; }
+#mensaje.info { background: #66ccff; color: #001a0d; }
+#mensaje.success { background: #00ff99; color: #00331a; }
+
+@keyframes slideIn {
+  from { transform: translateX(100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #88ffcc;
+  text-shadow: 0 0 5px #00ffcc;
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Animaciones suaves */
+@keyframes fadeInUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulseGlow {
+  from { box-shadow: 0 0 10px #00ff99, 0 0 30px white; }
+  to { box-shadow: 0 0 25px #00ffcc, 0 0 50px white; }
+}

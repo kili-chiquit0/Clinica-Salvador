@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Salvador - Registro de Citas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== ANIMACIÓN DE INICIO ===== -->
+  <div id="intro">
+    <div class="intro-logo">
+      <div class="cross"></div>
+      <h1>Clínica Salvador</h1>
+      <p>Bienvenido al sistema de gestión médica</p>
+    </div>
+  </div>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <header>
+    <h1>Clínica Salvador</h1>
+    <p>Gestión de citas médicas</p>
+  </header>
+
+  <main class="container">
+    <section class="form-section">
+      <h2>Registrar nueva cita</h2>
+      <form id="appointmentForm">
+        <input type="hidden" id="editIndex" value="" />
+
+        <div class="form-group">
+          <label for="paciente">Nombre del paciente:</label>
+          <input type="text" id="paciente" placeholder="Ingrese el nombre del paciente" required />
+        </div>
+
+        <div class="form-group">
+          <label for="medico">Médico disponible:</label>
+          <select id="medico" required>
+            <option value="">Seleccione un médico</option>
+            <option>Dr. Juan Pérez - Cardiología</option>
+            <option>Dra. María López - Pediatría</option>
+            <option>Dr. Carlos Rivas - Dermatología</option>
+            <option>Dra. Ana Torres - Medicina General</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha">Fecha:</label>
+          <input type="date" id="fecha" required />
+        </div>
+
+        <div class="form-group">
+          <label for="hora">Hora:</label>
+          <input type="time" id="hora" required />
+        </div>
+
+        <button type="submit" class="btn" id="btnGuardar">Registrar Cita</button>
+      </form>
+    </section>
+
+    <section class="table-section">
+      <h2>Citas registradas</h2>
+      <table id="tablaCitas">
+        <thead>
+          <tr>
+            <th>Paciente</th>
+            <th>Médico</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Clínica Salvador | CIPA ZENDOKAI - Metodología Ágil</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
